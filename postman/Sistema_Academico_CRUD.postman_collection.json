@@ -1,0 +1,186 @@
+{
+  "info": {
+    "name": "Sistema Académico CRUD - json-server",
+    "description": "Colección con GET, POST, PUT, PATCH y DELETE para todos los módulos de message.json en http://localhost:3000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Estudiantes (aprendices)",
+      "item": [
+        {
+          "name": "GET - Listar estudiantes",
+          "request": { "method": "GET", "url": "{{baseUrl}}/aprendices" }
+        },
+        {
+          "name": "GET - Estudiante por ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/aprendices/1" }
+        },
+        {
+          "name": "POST - Crear estudiante",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"1009988776\",\n  \"nombres\": \"Sofía\",\n  \"apellidos\": \"Castro Mendoza\",\n  \"correo\": \"sofia.castro@example.com\",\n  \"telefono\": \"3154445566\",\n  \"fechaNacimiento\": \"2005-03-22\",\n  \"ciudad\": \"Neiva\",\n  \"estado\": \"Activo\"\n}"
+            },
+            "url": "{{baseUrl}}/aprendices"
+          }
+        },
+        {
+          "name": "PUT - Actualizar estudiante",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"1001234567\",\n  \"nombres\": \"Juan David\",\n  \"apellidos\": \"Pérez López\",\n  \"correo\": \"juan.perez@example.com\",\n  \"telefono\": \"3009998877\",\n  \"fechaNacimiento\": \"2003-05-15\",\n  \"ciudad\": \"Bogotá\",\n  \"estado\": \"Activo\"\n}"
+            },
+            "url": "{{baseUrl}}/aprendices/1"
+          }
+        },
+        {
+          "name": "PATCH - Cambiar estado",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"estado\": \"Inactivo\"\n}" },
+            "url": "{{baseUrl}}/aprendices/1"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar estudiante",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/aprendices/1" }
+        }
+      ]
+    },
+    {
+      "name": "Profesores (instructores)",
+      "item": [
+        {
+          "name": "GET - Listar profesores",
+          "request": { "method": "GET", "url": "{{baseUrl}}/instructores" }
+        },
+        {
+          "name": "POST - Crear profesor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"55667788\",\n  \"nombres\": \"Diego\",\n  \"apellidos\": \"Morales\",\n  \"correo\": \"diego.morales@example.com\",\n  \"especialidad\": \"Redes y Seguridad\",\n  \"estado\": true\n}"
+            },
+            "url": "{{baseUrl}}/instructores"
+          }
+        },
+        {
+          "name": "PUT - Actualizar profesor",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"12345678\",\n  \"nombres\": \"Carlos\",\n  \"apellidos\": \"Ramírez\",\n  \"correo\": \"carlos.ramirez@example.com\",\n  \"especialidad\": \"Arquitectura Software\",\n  \"estado\": true\n}"
+            },
+            "url": "{{baseUrl}}/instructores/1"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar profesor",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/instructores/1" }
+        }
+      ]
+    },
+    {
+      "name": "Programas",
+      "item": [
+        {
+          "name": "GET - Listar programas",
+          "request": { "method": "GET", "url": "{{baseUrl}}/programas" }
+        },
+        {
+          "name": "POST - Crear programa",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Programación de Software\",\n  \"codigo\": \"PSW\",\n  \"nivel\": \"Técnico\",\n  \"duracion\": 15,\n  \"estado\": true\n}"
+            },
+            "url": "{{baseUrl}}/programas"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cursos",
+      "item": [
+        {
+          "name": "GET - Listar cursos",
+          "request": { "method": "GET", "url": "{{baseUrl}}/cursos" }
+        },
+        {
+          "name": "POST - Crear curso",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"JavaScript Moderno\",\n  \"descripcion\": \"Manejo del DOM y peticiones fetch\",\n  \"horas\": 40,\n  \"instructorId\": 1,\n  \"estado\": \"Disponible\"\n}"
+            },
+            "url": "{{baseUrl}}/cursos"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matrículas",
+      "item": [
+        {
+          "name": "GET - Listar matrículas",
+          "request": { "method": "GET", "url": "{{baseUrl}}/matriculas" }
+        },
+        {
+          "name": "POST - Crear matrícula",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"aprendizId\": 2,\n  \"cursoId\": 2,\n  \"fechaMatricula\": \"2026-12-02\",\n  \"estado\": \"Matriculado\"\n}"
+            },
+            "url": "{{baseUrl}}/matriculas"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Calificaciones",
+      "item": [
+        {
+          "name": "GET - Listar calificaciones",
+          "request": { "method": "GET", "url": "{{baseUrl}}/calificaciones" }
+        },
+        {
+          "name": "POST - Registrar calificación",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matriculaId\": 4,\n  \"nota\": 4.2,\n  \"observacion\": \"Buen avance en clase\",\n  \"fecha\": \"2026-12-02\"\n}"
+            },
+            "url": "{{baseUrl}}/calificaciones"
+          }
+        }
+      ]
+    }
+  ]
+}
