@@ -1,0 +1,19 @@
+JSON Server started on PORT :3005
+Press CTRL-C to stop
+Watching db.json...
+
+♡⸜(˶˃ ᵕ ˂˶)⸝♡
+
+Index:
+http://localhost:3005/
+
+Static files:
+Serving ./public directory if it exists
+
+Endpoints:
+http://localhost:3005/programas
+http://localhost:3005/aprendices
+http://localhost:3005/instructores
+http://localhost:3005/cursos
+http://localhost:3005/matriculas
+http://localhost:3005/calificaciones
