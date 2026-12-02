@@ -1,4 +1,4 @@
-# Servidor JSON — Gestión Académica (`v1.1.0`)
+# Servidor JSON — Gestión Académica (`v1.1.1`)
 
 Aplicación web modular con **HTML, CSS y JavaScript** para el consumo de una API REST simulada con **`json-server`** usando el archivo `db.json` en el puerto `3000`.
 
@@ -18,6 +18,8 @@ servidor/
 ├── postman/
 │   └── Sistema_Academico_CRUD.postman_collection.json
 ├── evidencias/
+│   ├── 01-logs-servidor.png
+│   ├── 02-panel-principal.png
 │   ├── logs-servidor.txt
 │   └── pruebas-http-y-persistencia.md
 ├── db.json                 # Base de datos JSON persistente para json-server
@@ -77,3 +79,13 @@ Luego abre en tu navegador:
 
 - Logs reales del servidor: [evidencias/logs-servidor.txt](evidencias/logs-servidor.txt)
 - Pruebas HTTP (`200`, `201`, `404`) y verificación de persistencia en `db.json`: [evidencias/pruebas-http-y-persistencia.md](evidencias/pruebas-http-y-persistencia.md)
+
+### Capturas de pantalla
+
+**1. Servidor `json-server db.json` activo en el puerto `3000`:**
+
+![Logs del servidor](evidencias/01-logs-servidor.png)
+
+**2. Interfaz web en `http://localhost:3000/` (Panel Principal):**
+
+![Interfaz Panel Principal](evidencias/02-panel-principal.png)
