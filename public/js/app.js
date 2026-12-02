@@ -1,5 +1,12 @@
-const API_BASE =
-  window.location.port === "3000" ? "" : "http://localhost:3000";
+import {
+  HttpError,
+  obtenerRegistros,
+  obtenerPorId,
+  crearRegistro,
+  actualizarRegistro,
+  actualizarParcial,
+  eliminarRegistroApi,
+} from "./api.js";
 
 const MODULOS = {
   aprendices: {
@@ -204,6 +211,7 @@ const statValue3 = document.getElementById("statValue3");
 const searchInput = document.getElementById("searchInput");
 const estadoFilter = document.getElementById("estadoFilter");
 const btnRefrescar = document.getElementById("btnRefrescar");
+const btnPrueba404 = document.getElementById("btnPrueba404");
 const tableWrapper = document.getElementById("tableWrapper");
 const tableHead = document.getElementById("tableHead");
 const tableBody = document.getElementById("tableBody");
@@ -308,13 +316,14 @@ async function cargarInicio() {
     const claves = Object.keys(MODULOS);
     await Promise.all(
       claves.map(async (ep) => {
-        const res = await fetch(`${API_BASE}/${ep}`);
-        if (!res.ok) throw new Error("Sin conexión");
-        datosCache[ep] = await res.json();
+        const { status, data } = await obtenerRegistros(ep);
+        if (status === 200) {
+          datosCache[ep] = data;
+        }
       })
     );
-  } catch {
-    mostrarAviso("No se pudieron cargar los datos. Verifica que el servidor esté encendido.", true);
+  } catch (err) {
+    mostrarAviso(err.message || "No se pudieron cargar los datos. Verifica que el servidor esté encendido.", true);
   }
 
   renderInicio();
@@ -372,9 +381,10 @@ async function cargarModulo(nombreModulo, abrirFormularioAlEntrar = false) {
 
     await Promise.all(
       unicos.map(async (ep) => {
-        const res = await fetch(`${API_BASE}/${ep}`);
-        if (!res.ok) throw new Error("Sin conexión");
-        datosCache[ep] = await res.json();
+        const { status, data } = await obtenerRegistros(ep);
+        if (status === 200) {
+          datosCache[ep] = data;
+        }
       })
     );
 
@@ -383,8 +393,8 @@ async function cargarModulo(nombreModulo, abrirFormularioAlEntrar = false) {
     if (abrirFormularioAlEntrar) {
       abrirModal();
     }
-  } catch {
-    mostrarAviso("No se pudieron cargar los datos del servidor.", true);
+  } catch (err) {
+    mostrarAviso(err.message || "No se pudieron cargar los datos del servidor.", true);
   }
 }
 
@@ -711,23 +721,27 @@ async function guardarRegistro(event) {
   }
 
   const editando = idEnEdicion !== null;
-  const url = editando
-    ? `${API_BASE}/${cfg.endpoint}/${encodeURIComponent(idEnEdicion)}`
-    : `${API_BASE}/${cfg.endpoint}`;
 
   try {
     btnGuardar.disabled = true;
-    const res = await fetch(url, {
-      method: editando ? "PUT" : "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) throw new Error("No se pudo guardar el registro.");
+    const { status } = editando
+      ? await actualizarRegistro(cfg.endpoint, idEnEdicion, payload)
+      : await crearRegistro(cfg.endpoint, payload);
+
     cerrarModal();
-    mostrarAviso(editando ? "Registro actualizado correctamente." : "Registro guardado correctamente.");
+    const codigoTexto = status === 201 ? "201 Created" : `${status} OK`;
+    mostrarAviso(
+      editando
+        ? `Registro actualizado correctamente (${codigoTexto}).`
+        : `Registro guardado correctamente (${codigoTexto}).`
+    );
     await cargarModulo(vistaActual);
   } catch (err) {
-    mostrarErrorFormulario(err.message || "Error al guardar la información.");
+    if (err instanceof HttpError && err.status === 404) {
+      mostrarErrorFormulario("El registro ya no existe en el servidor (404 Not Found).");
+    } else {
+      mostrarErrorFormulario(err.message || "Error al guardar la información.");
+    }
   } finally {
     btnGuardar.disabled = false;
   }
@@ -749,16 +763,16 @@ async function cambiarEstado(id) {
         : cfg.estadoConfig.activo;
 
   try {
-    const res = await fetch(`${API_BASE}/${cfg.endpoint}/${encodeURIComponent(id)}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ estado: nuevoEstado }),
-    });
-    if (!res.ok) throw new Error("No se pudo actualizar el estado.");
-    mostrarAviso("Estado actualizado.");
+    const { status } = await actualizarParcial(cfg.endpoint, id, { estado: nuevoEstado });
+    mostrarAviso(`Estado actualizado (${status} OK).`);
     await cargarModulo(vistaActual);
   } catch (err) {
-    mostrarAviso(err.message, true);
+    mostrarAviso(
+      err instanceof HttpError && err.status === 404
+        ? "No se encontró el registro (404 Not Found)."
+        : err.message,
+      true
+    );
   }
 }
 
@@ -770,14 +784,31 @@ async function eliminarRegistro(id) {
   }
 
   try {
-    const res = await fetch(`${API_BASE}/${cfg.endpoint}/${encodeURIComponent(id)}`, {
-      method: "DELETE",
-    });
-    if (!res.ok) throw new Error("No se pudo eliminar el registro.");
-    mostrarAviso("Registro eliminado correctamente.");
+    const { status } = await eliminarRegistroApi(cfg.endpoint, id);
+    mostrarAviso(`Registro eliminado correctamente (${status} OK).`);
     await cargarModulo(vistaActual);
   } catch (err) {
-    mostrarAviso(err.message, true);
+    mostrarAviso(
+      err instanceof HttpError && err.status === 404
+        ? "El registro ya fue eliminado o no existe (404 Not Found)."
+        : err.message,
+      true
+    );
+  }
+}
+
+async function probarRecursoInexistente() {
+  const cfg = MODULOS[vistaActual];
+  if (!cfg) return;
+
+  try {
+    await obtenerPorId(cfg.endpoint, "999999");
+  } catch (err) {
+    if (err instanceof HttpError && err.status === 404) {
+      mostrarAviso(`Prueba controlada 404 Not Found: el ID 999999 no existe en /${cfg.endpoint}.`, true);
+      return;
+    }
+    mostrarAviso(err.message || "Error inesperado en la prueba.", true);
   }
 }
 
@@ -836,6 +867,7 @@ crudForm.addEventListener("submit", guardarRegistro);
 searchInput.addEventListener("input", () => renderTabla());
 estadoFilter.addEventListener("change", () => renderTabla());
 btnRefrescar.addEventListener("click", () => cargarModulo(vistaActual));
+btnPrueba404.addEventListener("click", probarRecursoInexistente);
 
 tableBody.addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-action]");

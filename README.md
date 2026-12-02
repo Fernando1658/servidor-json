@@ -1,25 +1,79 @@
-# Servidor JSON — Gestión Académica (v1.0.0)
+# Servidor JSON — Gestión Académica (`v1.1.0`)
 
-Sistema web CRUD conectado a `json-server` (`message.json`) con interfaz HTML, CSS y JavaScript para gestionar todos los módulos académicos:
+Aplicación web modular con **HTML, CSS y JavaScript** para el consumo de una API REST simulada con **`json-server`** usando el archivo `db.json` en el puerto `3000`.
 
-- **Estudiantes** (`/aprendices`)
-- **Profesores** (`/instructores`)
-- **Programas** (`/programas`)
-- **Cursos** (`/cursos`)
-- **Matrículas** (`/matriculas`)
-- **Calificaciones** (`/calificaciones`)
+---
 
-## Inicio rápido
+## Estructura del proyecto
 
-1. Si acabas de clonar el repositorio, instala las dependencias una sola vez:
-   ```cmd
-   npm install
-   ```
-2. Entra a la carpeta e inicia el servidor:
-   ```cmd
-   cd "C:\Users\Kevin Martinez\Desktop\servidor"
-   npx json-server message.json
-   ```
-3. Abre en el navegador: `http://localhost:3000/`
+```text
+servidor/
+├── public/
+│   ├── index.html          # Estructura semántica y vistas (Inicio + CRUD + Modal)
+│   ├── css/
+│   │   └── styles.css      # Estilos responsivos y tema visual
+│   └── js/
+│       ├── api.js          # Capa HTTP dedicada exclusivamente a fetch (200, 201, 404)
+│       └── app.js          # Lógica de interfaz, validaciones y eventos del DOM
+├── postman/
+│   └── Sistema_Academico_CRUD.postman_collection.json
+├── evidencias/
+│   ├── logs-servidor.txt
+│   └── pruebas-http-y-persistencia.md
+├── db.json                 # Base de datos JSON persistente para json-server
+├── package.json
+└── .gitignore
+```
 
-Para más detalles sobre el uso de la interfaz y las pruebas en Postman, consulta [COMO_USAR.md](COMO_USAR.md).
+---
+
+## Requisitos e instalación
+
+1. Tener instalado **Node.js** (incluye `npm` y `npx`).
+2. Clonar el repositorio e instalar las dependencias:
+
+```bash
+git clone https://github.com/Fernando1658/servidor-json.git
+cd servidor-json
+npm install
+```
+
+---
+
+## Ejecución del proyecto
+
+Inicia `json-server` con `db.json` en el puerto `3000`:
+
+```bash
+npx json-server db.json
+```
+
+Luego abre en tu navegador:
+
+- **Interfaz web:** `http://localhost:3000/`
+- **Recursos REST:** `/aprendices`, `/instructores`, `/programas`, `/cursos`, `/matriculas`, `/calificaciones`
+
+---
+
+## Funcionalidades implementadas
+
+- **Gestión de aprendices:** Listado (`GET`), registro (`POST`) con validación de documento duplicado, alternancia de estado `Activo`/`Inactivo` (`PATCH`) y eliminación con confirmación (`DELETE`).
+- **Oferta académica:** Consulta de **Programas** (con duración en meses) y **Cursos** (con intensidad horaria y profesor asignado).
+- **Matrículas:** Registro (`POST`) con listas desplegables (`<select>`) cargadas dinámicamente desde `/aprendices` y `/cursos`.
+- **Calificaciones:** Consulta de notas y observaciones resaltando visualmente las calificaciones inferiores a `3.0`.
+- **Manejo de códigos HTTP:** `api.js` distingue explícitamente `200 OK`, `201 Created` y `404 Not Found`, e incluye el botón **Probar 404** para ejecutar una prueba controlada sobre un recurso inexistente (`/999999`) sin bloquear la aplicación.
+
+---
+
+## Flujo de ramas Git
+
+- `main`: Versión estable en producción.
+- `QA`: Rama de validación y pruebas antes de pasar a `main`.
+- `dev`: Rama de desarrollo e integración de cambios.
+
+---
+
+## Evidencias
+
+- Logs reales del servidor: [evidencias/logs-servidor.txt](evidencias/logs-servidor.txt)
+- Pruebas HTTP (`200`, `201`, `404`) y verificación de persistencia en `db.json`: [evidencias/pruebas-http-y-persistencia.md](evidencias/pruebas-http-y-persistencia.md)
