@@ -27,17 +27,17 @@ const MODULOS = {
       { key: "estado", label: "Estado", tipo: "estado" },
     ],
     campos: [
-      { name: "documento", label: "Documento *", type: "text", required: true, full: true, placeholder: "Ej. 1004567890" },
-      { name: "nombres", label: "Nombres *", type: "text", required: true, placeholder: "Ej. Laura Sofía" },
-      { name: "apellidos", label: "Apellidos *", type: "text", required: true, placeholder: "Ej. Vargas Rojas" },
-      { name: "correo", label: "Correo electrónico *", type: "email", required: true, full: true, placeholder: "correo@ejemplo.com" },
+      { name: "documento", label: "Documento *", type: "text", required: true, full: true, minLength: 6, maxLength: 20, pattern: /^[a-zA-Z0-9-]+$/, patternMsg: "solo puede contener letras, números o guiones (sin espacios)", placeholder: "Ej. 1004567890" },
+      { name: "nombres", label: "Nombres *", type: "text", required: true, minLength: 2, maxLength: 80, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Laura Sofía" },
+      { name: "apellidos", label: "Apellidos *", type: "text", required: true, minLength: 2, maxLength: 80, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Vargas Rojas" },
+      { name: "correo", label: "Correo electrónico *", type: "email", required: true, full: true, minLength: 5, maxLength: 120, placeholder: "correo@ejemplo.com" },
       { name: "estado", label: "Estado *", type: "select", required: true, options: [
         { value: "Activo", label: "Activo" },
         { value: "Inactivo", label: "Inactivo" },
       ]},
-      { name: "telefono", label: "Teléfono", type: "tel", placeholder: "Ej. 3001234567" },
-      { name: "ciudad", label: "Ciudad", type: "text", placeholder: "Ej. Neiva" },
-      { name: "fechaNacimiento", label: "Fecha de nacimiento", type: "date" },
+      { name: "telefono", label: "Teléfono", type: "tel", minLength: 7, maxLength: 15, pattern: /^[0-9+\s()-]+$/, patternMsg: "solo debe contener números o prefijo '+'", placeholder: "Ej. 3001234567" },
+      { name: "ciudad", label: "Ciudad", type: "text", minLength: 2, maxLength: 60, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Neiva" },
+      { name: "fechaNacimiento", label: "Fecha de nacimiento", type: "date", maxToday: true, minDate: "1920-01-01" },
     ],
   },
 
@@ -57,11 +57,11 @@ const MODULOS = {
       { key: "estado", label: "Estado", tipo: "estado" },
     ],
     campos: [
-      { name: "documento", label: "Documento *", type: "text", required: true, full: true, placeholder: "Ej. 12345678" },
-      { name: "nombres", label: "Nombres *", type: "text", required: true, placeholder: "Ej. Carlos" },
-      { name: "apellidos", label: "Apellidos *", type: "text", required: true, placeholder: "Ej. Ramírez" },
-      { name: "correo", label: "Correo electrónico *", type: "email", required: true, full: true, placeholder: "profesor@ejemplo.com" },
-      { name: "especialidad", label: "Especialidad *", type: "text", required: true, placeholder: "Ej. Desarrollo de Software" },
+      { name: "documento", label: "Documento *", type: "text", required: true, full: true, minLength: 6, maxLength: 20, pattern: /^[a-zA-Z0-9-]+$/, patternMsg: "solo puede contener letras, números o guiones (sin espacios)", placeholder: "Ej. 12345678" },
+      { name: "nombres", label: "Nombres *", type: "text", required: true, minLength: 2, maxLength: 80, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Carlos" },
+      { name: "apellidos", label: "Apellidos *", type: "text", required: true, minLength: 2, maxLength: 80, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Ramírez" },
+      { name: "correo", label: "Correo electrónico *", type: "email", required: true, full: true, minLength: 5, maxLength: 120, placeholder: "profesor@ejemplo.com" },
+      { name: "especialidad", label: "Especialidad *", type: "text", required: true, minLength: 3, maxLength: 100, placeholder: "Ej. Desarrollo de Software" },
       { name: "estado", label: "Estado *", type: "booleanSelect", required: true, options: [
         { value: "true", label: "Activo" },
         { value: "false", label: "Inactivo" },
@@ -85,14 +85,14 @@ const MODULOS = {
       { key: "estado", label: "Estado", tipo: "estado" },
     ],
     campos: [
-      { name: "nombre", label: "Nombre del programa *", type: "text", required: true, full: true, placeholder: "Ej. Análisis y Desarrollo de Software" },
-      { name: "codigo", label: "Código *", type: "text", required: true, placeholder: "Ej. ADSO" },
+      { name: "nombre", label: "Nombre del programa *", type: "text", required: true, full: true, minLength: 3, maxLength: 120, placeholder: "Ej. Análisis y Desarrollo de Software" },
+      { name: "codigo", label: "Código *", type: "text", required: true, minLength: 2, maxLength: 20, pattern: /^[a-zA-Z0-9-]+$/, patternMsg: "solo puede contener letras, números o guiones (sin espacios)", placeholder: "Ej. ADSO" },
       { name: "nivel", label: "Nivel *", type: "select", required: true, options: [
         { value: "Técnico", label: "Técnico" },
         { value: "Tecnólogo", label: "Tecnólogo" },
         { value: "Especialización", label: "Especialización" },
       ]},
-      { name: "duracion", label: "Duración (meses) *", type: "number", required: true, min: 1, placeholder: "Ej. 24" },
+      { name: "duracion", label: "Duración (meses) *", type: "number", required: true, integer: true, min: 1, max: 120, placeholder: "Ej. 24" },
       { name: "estado", label: "Estado *", type: "booleanSelect", required: true, options: [
         { value: "true", label: "Activo" },
         { value: "false", label: "Inactivo" },
@@ -117,9 +117,9 @@ const MODULOS = {
       { key: "estado", label: "Estado", tipo: "estado" },
     ],
     campos: [
-      { name: "nombre", label: "Nombre del curso *", type: "text", required: true, full: true, placeholder: "Ej. Fundamentos de Java" },
-      { name: "descripcion", label: "Descripción *", type: "textarea", required: true, full: true, placeholder: "Describe brevemente el curso..." },
-      { name: "horas", label: "Horas *", type: "number", required: true, min: 1, placeholder: "Ej. 60" },
+      { name: "nombre", label: "Nombre del curso *", type: "text", required: true, full: true, minLength: 3, maxLength: 120, placeholder: "Ej. Fundamentos de Java" },
+      { name: "descripcion", label: "Descripción *", type: "textarea", required: true, full: true, minLength: 10, maxLength: 500, placeholder: "Describe brevemente el curso..." },
+      { name: "horas", label: "Horas *", type: "number", required: true, integer: true, min: 1, max: 2000, placeholder: "Ej. 60" },
       { name: "instructorId", label: "Profesor *", type: "relation", modulo: "instructores", required: true },
       { name: "estado", label: "Estado *", type: "select", required: true, full: true, options: [
         { value: "Disponible", label: "Disponible" },
@@ -147,7 +147,7 @@ const MODULOS = {
     campos: [
       { name: "aprendizId", label: "Estudiante *", type: "relation", modulo: "aprendices", required: true, full: true },
       { name: "cursoId", label: "Curso *", type: "relation", modulo: "cursos", required: true, full: true },
-      { name: "fechaMatricula", label: "Fecha de matrícula *", type: "date", required: true },
+      { name: "fechaMatricula", label: "Fecha de matrícula *", type: "date", required: true, minDate: "2000-01-01", maxDate: "2100-12-31" },
       { name: "estado", label: "Estado *", type: "select", required: true, options: [
         { value: "Matriculado", label: "Matriculado" },
         { value: "Retirado", label: "Retirado" },
@@ -174,8 +174,8 @@ const MODULOS = {
     campos: [
       { name: "matriculaId", label: "Matrícula (Estudiante - Curso) *", type: "relation", modulo: "matriculas", required: true, full: true },
       { name: "nota", label: "Nota (0.0 a 5.0) *", type: "number", required: true, min: 0, max: 5, step: "0.1", placeholder: "Ej. 4.5" },
-      { name: "fecha", label: "Fecha *", type: "date", required: true },
-      { name: "observacion", label: "Observación", type: "text", full: true, placeholder: "Ej. Excelente desempeño" },
+      { name: "fecha", label: "Fecha *", type: "date", required: true, minDate: "2000-01-01", maxDate: "2100-12-31" },
+      { name: "observacion", label: "Observación", type: "text", full: true, minLength: 3, maxLength: 300, placeholder: "Ej. Excelente desempeño" },
     ],
   },
 };
@@ -557,7 +557,9 @@ function renderCelda(cfg, col, item) {
     `;
   }
   const clase = col.tipo === "num" ? ' class="num-cell"' : "";
-  return `<td${clase} data-label="${label}">${escaparHtml(item[col.key] || "—")}</td>`;
+  const val = item[col.key];
+  const mostrar = val !== undefined && val !== null && String(val).trim() !== "" ? val : "—";
+  return `<td${clase} data-label="${label}">${escaparHtml(mostrar)}</td>`;
 }
 
 function abrirModal(registro = null) {
@@ -586,12 +588,14 @@ function renderCampoFormulario(campo, registro) {
   const valorActual = registro ? registro[campo.name] : "";
   const fullClass = campo.full ? " form-field-full" : "";
   const reqAttr = campo.required ? " required" : "";
+  const minLenAttr = campo.minLength ? ` minlength="${campo.minLength}"` : "";
+  const maxLenAttr = campo.maxLength ? ` maxlength="${campo.maxLength}"` : "";
 
   if (campo.type === "textarea") {
     return `
       <div class="form-field${fullClass}">
         <label for="f_${campo.name}">${escaparHtml(campo.label)}</label>
-        <textarea id="f_${campo.name}" name="${campo.name}" placeholder="${escaparHtml(campo.placeholder || "")}"${reqAttr}>${escaparHtml(valorActual)}</textarea>
+        <textarea id="f_${campo.name}" name="${campo.name}" placeholder="${escaparHtml(campo.placeholder || "")}"${minLenAttr}${maxLenAttr}${reqAttr}>${escaparHtml(valorActual)}</textarea>
       </div>
     `;
   }
@@ -616,13 +620,15 @@ function renderCampoFormulario(campo, registro) {
 
   if (campo.type === "relation") {
     const listaRel = datosCache[campo.modulo] || [];
-    const opciones = listaRel
-      .map((item) => {
-        const seleccionado = registro && String(valorActual) === String(item.id);
-        const texto = obtenerTextoRelacion(campo.modulo, item.id);
-        return `<option value="${escaparHtml(item.id)}"${seleccionado ? " selected" : ""}>${escaparHtml(texto)}</option>`;
-      })
-      .join("");
+    const opciones = listaRel.length
+      ? listaRel
+          .map((item) => {
+            const seleccionado = registro && String(valorActual) === String(item.id);
+            const texto = obtenerTextoRelacion(campo.modulo, item.id);
+            return `<option value="${escaparHtml(item.id)}"${seleccionado ? " selected" : ""}>${escaparHtml(texto)}</option>`;
+          })
+          .join("")
+      : `<option value="">Sin registros disponibles en ${escaparHtml(campo.modulo)}</option>`;
 
     return `
       <div class="form-field${fullClass}">
@@ -635,6 +641,12 @@ function renderCampoFormulario(campo, registro) {
   const minAttr = campo.min !== undefined ? ` min="${campo.min}"` : "";
   const maxAttr = campo.max !== undefined ? ` max="${campo.max}"` : "";
   const stepAttr = campo.step ? ` step="${campo.step}"` : "";
+  const maxDateAttr = campo.maxToday
+    ? ` max="${new Date().toISOString().slice(0, 10)}"`
+    : campo.maxDate
+      ? ` max="${campo.maxDate}"`
+      : "";
+  const minDateAttr = campo.minDate ? ` min="${campo.minDate}"` : "";
 
   return `
     <div class="form-field${fullClass}">
@@ -644,7 +656,7 @@ function renderCampoFormulario(campo, registro) {
         name="${campo.name}"
         type="${campo.type}"
         value="${escaparHtml(valorActual)}"
-        placeholder="${escaparHtml(campo.placeholder || "")}"${minAttr}${maxAttr}${stepAttr}${reqAttr}
+        placeholder="${escaparHtml(campo.placeholder || "")}"${minLenAttr}${maxLenAttr}${minAttr}${maxAttr}${stepAttr}${minDateAttr}${maxDateAttr}${reqAttr}
       >
     </div>
   `;
@@ -662,35 +674,160 @@ function mostrarErrorFormulario(mensaje) {
 
 function construirPayload(cfg) {
   const payload = {};
+  const hoyIso = new Date().toISOString().slice(0, 10);
+
   for (const campo of cfg.campos) {
     const el = document.getElementById(`f_${campo.name}`);
-    const valorTexto = el.value.trim();
+    const nombreLimpio = campo.label.replace(" *", "");
+    const valorTexto = el.value.replace(/\s+/g, " ").trim();
 
     if (campo.required && !valorTexto) {
-      throw new Error(`El campo "${campo.label.replace(" *", "")}" es obligatorio.`);
+      throw new Error(`El campo "${nombreLimpio}" es obligatorio.`);
     }
 
     if (campo.type === "booleanSelect") {
       payload[campo.name] = valorTexto === "true";
     } else if (campo.type === "number") {
+      if (!valorTexto) {
+        payload[campo.name] = "";
+        continue;
+      }
       const num = Number(valorTexto);
       if (Number.isNaN(num)) {
-        throw new Error(`El campo "${campo.label.replace(" *", "")}" debe ser numérico.`);
+        throw new Error(`El campo "${nombreLimpio}" debe ser numérico.`);
+      }
+      if (campo.integer && !Number.isInteger(num)) {
+        throw new Error(`El campo "${nombreLimpio}" debe ser un número entero.`);
       }
       if (campo.min !== undefined && num < campo.min) {
-        throw new Error(`El campo "${campo.label.replace(" *", "")}" debe ser mínimo ${campo.min}.`);
+        throw new Error(`El campo "${nombreLimpio}" debe ser mínimo ${campo.min}.`);
       }
       if (campo.max !== undefined && num > campo.max) {
-        throw new Error(`El campo "${campo.label.replace(" *", "")}" debe ser máximo ${campo.max}.`);
+        throw new Error(`El campo "${nombreLimpio}" debe ser máximo ${campo.max}.`);
       }
       payload[campo.name] = num;
     } else if (campo.type === "relation") {
+      if (!valorTexto) {
+        throw new Error(`No hay opciones válidas disponibles para "${nombreLimpio}".`);
+      }
       payload[campo.name] = /^\d+$/.test(valorTexto) ? Number(valorTexto) : valorTexto;
+    } else if (campo.type === "date") {
+      if (valorTexto) {
+        if (campo.minDate && valorTexto < campo.minDate) {
+          throw new Error(`La fecha en "${nombreLimpio}" no puede ser anterior a ${campo.minDate}.`);
+        }
+        if (campo.maxToday && valorTexto > hoyIso) {
+          throw new Error(`La fecha en "${nombreLimpio}" no puede ser futura.`);
+        }
+        if (campo.maxDate && valorTexto > campo.maxDate) {
+          throw new Error(`La fecha en "${nombreLimpio}" no puede superar ${campo.maxDate}.`);
+        }
+      }
+      payload[campo.name] = valorTexto;
     } else {
+      if (valorTexto) {
+        if (campo.minLength && valorTexto.length < campo.minLength) {
+          throw new Error(`El campo "${nombreLimpio}" debe tener al menos ${campo.minLength} caracteres.`);
+        }
+        if (campo.maxLength && valorTexto.length > campo.maxLength) {
+          throw new Error(`El campo "${nombreLimpio}" no puede superar ${campo.maxLength} caracteres.`);
+        }
+        if (campo.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valorTexto)) {
+          throw new Error("Ingresa un correo electrónico válido (ejemplo@dominio.com).");
+        }
+        if (campo.pattern && !campo.pattern.test(valorTexto)) {
+          throw new Error(`El campo "${nombreLimpio}" ${campo.patternMsg || "tiene un formato inválido"}.`);
+        }
+        if (campo.name === "telefono" && valorTexto.replace(/\D/g, "").length < 7) {
+          throw new Error("El teléfono debe tener al menos 7 dígitos.");
+        }
+      }
       payload[campo.name] = valorTexto;
     }
   }
   return payload;
+}
+
+async function validarReglasDeNegocio(cfg, payload, editando) {
+  const listaActual = datosCache[cfg.endpoint] || [];
+
+  if (payload.documento) {
+    const docRepetido = listaActual.some(
+      (item) =>
+        String(item.documento).toLowerCase() === payload.documento.toLowerCase() &&
+        String(item.id) !== String(idEnEdicion)
+    );
+    if (docRepetido) {
+      return `Ya existe un registro con el documento ${payload.documento}.`;
+    }
+  }
+
+  if (payload.correo) {
+    const correoRepetido = listaActual.some(
+      (item) =>
+        String(item.correo || "").toLowerCase() === payload.correo.toLowerCase() &&
+        String(item.id) !== String(idEnEdicion)
+    );
+    if (correoRepetido) {
+      return `Ya existe un registro con el correo ${payload.correo}.`;
+    }
+  }
+
+  if (cfg.endpoint === "programas" && payload.codigo) {
+    const codigoRepetido = listaActual.some(
+      (item) =>
+        String(item.codigo || "").toLowerCase() === payload.codigo.toLowerCase() &&
+        String(item.id) !== String(idEnEdicion)
+    );
+    if (codigoRepetido) {
+      return `Ya existe un programa con el código ${payload.codigo}.`;
+    }
+  }
+
+  if (cfg.endpoint === "cursos") {
+    const nombreCursoRepetido = listaActual.some(
+      (item) =>
+        String(item.nombre || "").toLowerCase() === payload.nombre.toLowerCase() &&
+        String(item.id) !== String(idEnEdicion)
+    );
+    if (nombreCursoRepetido) {
+      return `Ya existe un curso llamado "${payload.nombre}".`;
+    }
+    const instructor = (datosCache.instructores || []).find(
+      (i) => String(i.id) === String(payload.instructorId)
+    );
+    if (!editando && instructor && instructor.estado !== true) {
+      return "No se puede asignar un curso a un profesor que está Inactivo.";
+    }
+  }
+
+  if (cfg.endpoint === "matriculas") {
+    const estudiante = (datosCache.aprendices || []).find(
+      (a) => String(a.id) === String(payload.aprendizId)
+    );
+    const curso = (datosCache.cursos || []).find(
+      (c) => String(c.id) === String(payload.cursoId)
+    );
+    if (!editando && estudiante && estudiante.estado !== "Activo") {
+      return "No se puede matricular a un estudiante que está Inactivo.";
+    }
+    if (!editando && curso && curso.estado !== "Disponible") {
+      return "No se puede matricular en un curso que figura como No disponible.";
+    }
+    const matriculaDuplicada = listaActual.some(
+      (m) =>
+        String(m.aprendizId) === String(payload.aprendizId) &&
+        String(m.cursoId) === String(payload.cursoId) &&
+        m.estado === "Matriculado" &&
+        payload.estado === "Matriculado" &&
+        String(m.id) !== String(idEnEdicion)
+    );
+    if (matriculaDuplicada) {
+      return "Este estudiante ya tiene una matrícula activa en el curso seleccionado.";
+    }
+  }
+
+  return null;
 }
 
 async function guardarRegistro(event) {
@@ -707,20 +844,12 @@ async function guardarRegistro(event) {
     return;
   }
 
-  if (payload.documento) {
-    const lista = datosCache[cfg.endpoint] || [];
-    const repetido = lista.some(
-      (item) =>
-        String(item.documento).toLowerCase() === payload.documento.toLowerCase() &&
-        String(item.id) !== String(idEnEdicion)
-    );
-    if (repetido) {
-      mostrarErrorFormulario(`Ya existe un registro con el documento ${payload.documento}.`);
-      return;
-    }
-  }
-
   const editando = idEnEdicion !== null;
+  const errorNegocio = await validarReglasDeNegocio(cfg, payload, editando);
+  if (errorNegocio) {
+    mostrarErrorFormulario(errorNegocio);
+    return;
+  }
 
   try {
     btnGuardar.disabled = true;
@@ -776,9 +905,57 @@ async function cambiarEstado(id) {
   }
 }
 
+async function verificarDependenciasAntesDeEliminar(endpoint, id) {
+  if (endpoint === "aprendices") {
+    const { data: matriculas } = await obtenerRegistros("matriculas");
+    const asociadas = (matriculas || []).filter((m) => String(m.aprendizId) === String(id));
+    if (asociadas.length > 0) {
+      return `No se puede eliminar este estudiante porque tiene ${asociadas.length} matrícula(s) asociada(s).`;
+    }
+  }
+
+  if (endpoint === "instructores") {
+    const { data: cursos } = await obtenerRegistros("cursos");
+    const asociados = (cursos || []).filter((c) => String(c.instructorId) === String(id));
+    if (asociados.length > 0) {
+      return `No se puede eliminar este profesor porque está asignado a ${asociados.length} curso(s).`;
+    }
+  }
+
+  if (endpoint === "cursos") {
+    const { data: matriculas } = await obtenerRegistros("matriculas");
+    const asociadas = (matriculas || []).filter((m) => String(m.cursoId) === String(id));
+    if (asociadas.length > 0) {
+      return `No se puede eliminar este curso porque tiene ${asociadas.length} matrícula(s) registrada(s).`;
+    }
+  }
+
+  if (endpoint === "matriculas") {
+    const { data: calificaciones } = await obtenerRegistros("calificaciones");
+    const asociadas = (calificaciones || []).filter((c) => String(c.matriculaId) === String(id));
+    if (asociadas.length > 0) {
+      return `No se puede eliminar esta matrícula porque tiene ${asociadas.length} calificación(es) registrada(s).`;
+    }
+  }
+
+  return null;
+}
+
 async function eliminarRegistro(id) {
   const cfg = MODULOS[vistaActual];
   if (!cfg) return;
+
+  try {
+    const bloqueo = await verificarDependenciasAntesDeEliminar(cfg.endpoint, id);
+    if (bloqueo) {
+      mostrarAviso(bloqueo, true);
+      return;
+    }
+  } catch (err) {
+    mostrarAviso(err.message || "No se pudo validar las relaciones antes de eliminar.", true);
+    return;
+  }
+
   if (!window.confirm(`¿Deseas eliminar este ${cfg.singular} (#${id})?`)) {
     return;
   }
