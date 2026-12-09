@@ -60,6 +60,7 @@ Luego abre en tu navegador:
 ## Funcionalidades implementadas
 
 - **Gestión de aprendices:** Listado (`GET`), registro (`POST`) con validación de documento duplicado, alternancia de estado `Activo`/`Inactivo` (`PATCH`) y eliminación con confirmación (`DELETE`).
+- **Validación de edades (contexto SENA):** El aplicativo está orientado a un instituto de formación como el **SENA**, por lo que exige una edad de **14 a 100 años** para los aprendices/estudiantes y de **18 a 100 años** (mayoría de edad) para los instructores.
 - **Oferta académica:** Consulta de **Programas** (con duración en meses) y **Cursos** (con intensidad horaria y profesor asignado).
 - **Matrículas:** Registro (`POST`) con listas desplegables (`<select>`) cargadas dinámicamente desde `/aprendices` y `/cursos`.
 - **Calificaciones:** Consulta de notas y observaciones resaltando visualmente las calificaciones inferiores a `3.0`.
