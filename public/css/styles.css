@@ -48,9 +48,9 @@ body {
 
 .container {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 0 22px;
+  padding: 0 28px;
 }
 
 /* Menú lateral izquierdo (oculto por defecto) */
@@ -228,14 +228,14 @@ body {
 
 .brand-title {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1.24rem;
   font-weight: 700;
   letter-spacing: -0.015em;
 }
 
 .brand-subtitle {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
@@ -247,34 +247,34 @@ body {
 
 /* Contenido principal */
 .main-content {
-  padding-top: 28px;
-  padding-bottom: 52px;
+  padding-top: 32px;
+  padding-bottom: 56px;
 }
 
 /* Vista Index / Inicio */
 .section-head {
-  margin-bottom: 20px;
-  padding-bottom: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--border);
 }
 
 .section-head h2 {
-  margin: 0 0 4px;
-  font-size: 1.15rem;
+  margin: 0 0 6px;
+  font-size: 1.32rem;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .section-head p {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.96rem;
   color: var(--text-muted);
 }
 
 .home-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 22px;
 }
 
 .module-card {
@@ -282,11 +282,12 @@ body {
   border: 1px solid var(--border);
   border-top: 3px solid var(--accent);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 26px;
+  min-height: 205px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -304,37 +305,39 @@ body {
 
 .module-name {
   margin: 0;
-  font-size: 1.02rem;
+  font-size: 1.16rem;
   font-weight: 700;
 }
 
 .module-count {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--accent);
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: var(--radius);
   font-variant-numeric: tabular-nums;
 }
 
 .module-desc {
-  margin: 6px 0 0;
-  font-size: 0.85rem;
+  margin: 8px 0 0;
+  font-size: 0.94rem;
   color: var(--text-secondary);
 }
 
 .module-actions {
   display: flex;
-  gap: 8px;
-  padding-top: 12px;
+  gap: 10px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
 }
 
 .module-actions .btn {
   flex: 1;
   text-align: center;
+  padding: 10px 14px;
+  font-size: 0.92rem;
 }
 
 /* Vista CRUD */
