@@ -27,17 +27,17 @@ const MODULOS = {
       { key: "estado", label: "Estado", tipo: "estado" },
     ],
     campos: [
-      { name: "documento", label: "Documento *", type: "text", required: true, full: true, minLength: 6, maxLength: 20, pattern: /^[a-zA-Z0-9-]+$/, patternMsg: "solo puede contener letras, números o guiones (sin espacios)", placeholder: "Ej. 1004567890" },
-      { name: "nombres", label: "Nombres *", type: "text", required: true, minLength: 2, maxLength: 80, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Laura Sofía" },
-      { name: "apellidos", label: "Apellidos *", type: "text", required: true, minLength: 2, maxLength: 80, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Vargas Rojas" },
-      { name: "correo", label: "Correo electrónico *", type: "email", required: true, full: true, minLength: 5, maxLength: 120, placeholder: "correo@ejemplo.com" },
+      { name: "documento", label: "Documento *", type: "text", required: true, full: true, minLength: 6, maxLength: 10, pattern: /^[0-9]+$/, patternMsg: "solo debe contener números (6 a 10 dígitos)", placeholder: "Ej. 1004567890" },
+      { name: "nombres", label: "Nombres *", type: "text", required: true, minLength: 2, maxLength: 40, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Laura Sofía" },
+      { name: "apellidos", label: "Apellidos *", type: "text", required: true, minLength: 2, maxLength: 40, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Vargas Rojas" },
+      { name: "correo", label: "Correo electrónico *", type: "email", required: true, full: true, minLength: 6, maxLength: 80, placeholder: "correo@ejemplo.com" },
       { name: "estado", label: "Estado *", type: "select", required: true, options: [
         { value: "Activo", label: "Activo" },
         { value: "Inactivo", label: "Inactivo" },
       ]},
-      { name: "telefono", label: "Teléfono", type: "tel", minLength: 7, maxLength: 15, pattern: /^[0-9+\s()-]+$/, patternMsg: "solo debe contener números o prefijo '+'", placeholder: "Ej. 3001234567" },
-      { name: "ciudad", label: "Ciudad", type: "text", minLength: 2, maxLength: 60, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Neiva" },
-      { name: "fechaNacimiento", label: "Fecha de nacimiento", type: "date", maxToday: true, minDate: "1920-01-01" },
+      { name: "telefono", label: "Teléfono", type: "tel", minLength: 7, maxLength: 10, pattern: /^[0-9]+$/, patternMsg: "solo debe contener números (7 a 10 dígitos)", placeholder: "Ej. 3001234567" },
+      { name: "ciudad", label: "Ciudad", type: "text", minLength: 2, maxLength: 40, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Neiva" },
+      { name: "fechaNacimiento", label: "Fecha de nacimiento", type: "date", maxAgeYears: 12, minDate: "1930-01-01" },
     ],
   },
 
@@ -57,11 +57,11 @@ const MODULOS = {
       { key: "estado", label: "Estado", tipo: "estado" },
     ],
     campos: [
-      { name: "documento", label: "Documento *", type: "text", required: true, full: true, minLength: 6, maxLength: 20, pattern: /^[a-zA-Z0-9-]+$/, patternMsg: "solo puede contener letras, números o guiones (sin espacios)", placeholder: "Ej. 12345678" },
-      { name: "nombres", label: "Nombres *", type: "text", required: true, minLength: 2, maxLength: 80, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Carlos" },
-      { name: "apellidos", label: "Apellidos *", type: "text", required: true, minLength: 2, maxLength: 80, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Ramírez" },
-      { name: "correo", label: "Correo electrónico *", type: "email", required: true, full: true, minLength: 5, maxLength: 120, placeholder: "profesor@ejemplo.com" },
-      { name: "especialidad", label: "Especialidad *", type: "text", required: true, minLength: 3, maxLength: 100, placeholder: "Ej. Desarrollo de Software" },
+      { name: "documento", label: "Documento *", type: "text", required: true, full: true, minLength: 6, maxLength: 10, pattern: /^[0-9]+$/, patternMsg: "solo debe contener números (6 a 10 dígitos)", placeholder: "Ej. 12345678" },
+      { name: "nombres", label: "Nombres *", type: "text", required: true, minLength: 2, maxLength: 40, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Carlos" },
+      { name: "apellidos", label: "Apellidos *", type: "text", required: true, minLength: 2, maxLength: 40, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Ramírez" },
+      { name: "correo", label: "Correo electrónico *", type: "email", required: true, full: true, minLength: 6, maxLength: 80, placeholder: "profesor@ejemplo.com" },
+      { name: "especialidad", label: "Especialidad *", type: "text", required: true, minLength: 3, maxLength: 60, placeholder: "Ej. Desarrollo de Software" },
       { name: "estado", label: "Estado *", type: "booleanSelect", required: true, options: [
         { value: "true", label: "Activo" },
         { value: "false", label: "Inactivo" },
@@ -85,8 +85,8 @@ const MODULOS = {
       { key: "estado", label: "Estado", tipo: "estado" },
     ],
     campos: [
-      { name: "nombre", label: "Nombre del programa *", type: "text", required: true, full: true, minLength: 3, maxLength: 120, placeholder: "Ej. Análisis y Desarrollo de Software" },
-      { name: "codigo", label: "Código *", type: "text", required: true, minLength: 2, maxLength: 20, pattern: /^[a-zA-Z0-9-]+$/, patternMsg: "solo puede contener letras, números o guiones (sin espacios)", placeholder: "Ej. ADSO" },
+      { name: "nombre", label: "Nombre del programa *", type: "text", required: true, full: true, minLength: 3, maxLength: 80, placeholder: "Ej. Análisis y Desarrollo de Software" },
+      { name: "codigo", label: "Código *", type: "text", required: true, minLength: 2, maxLength: 12, pattern: /^[a-zA-Z0-9-]+$/, patternMsg: "solo puede contener letras, números o guiones (sin espacios)", placeholder: "Ej. ADSO" },
       { name: "nivel", label: "Nivel *", type: "select", required: true, options: [
         { value: "Técnico", label: "Técnico" },
         { value: "Tecnólogo", label: "Tecnólogo" },
@@ -117,8 +117,8 @@ const MODULOS = {
       { key: "estado", label: "Estado", tipo: "estado" },
     ],
     campos: [
-      { name: "nombre", label: "Nombre del curso *", type: "text", required: true, full: true, minLength: 3, maxLength: 120, placeholder: "Ej. Fundamentos de Java" },
-      { name: "descripcion", label: "Descripción *", type: "textarea", required: true, full: true, minLength: 10, maxLength: 500, placeholder: "Describe brevemente el curso..." },
+      { name: "nombre", label: "Nombre del curso *", type: "text", required: true, full: true, minLength: 3, maxLength: 80, placeholder: "Ej. Fundamentos de Java" },
+      { name: "descripcion", label: "Descripción *", type: "textarea", required: true, full: true, minLength: 10, maxLength: 250, placeholder: "Describe brevemente el curso..." },
       { name: "horas", label: "Horas *", type: "number", required: true, integer: true, min: 1, max: 2000, placeholder: "Ej. 60" },
       { name: "instructorId", label: "Profesor *", type: "relation", modulo: "instructores", required: true },
       { name: "estado", label: "Estado *", type: "select", required: true, full: true, options: [
@@ -175,7 +175,7 @@ const MODULOS = {
       { name: "matriculaId", label: "Matrícula (Estudiante - Curso) *", type: "relation", modulo: "matriculas", required: true, full: true },
       { name: "nota", label: "Nota (0.0 a 5.0) *", type: "number", required: true, min: 0, max: 5, step: "0.1", placeholder: "Ej. 4.5" },
       { name: "fecha", label: "Fecha *", type: "date", required: true, minDate: "2000-01-01", maxDate: "2100-12-31" },
-      { name: "observacion", label: "Observación", type: "text", full: true, showCounter: true, minLength: 3, maxLength: 300, placeholder: "Ej. Excelente desempeño" },
+      { name: "observacion", label: "Observación", type: "text", full: true, minLength: 3, maxLength: 150, placeholder: "Ej. Excelente desempeño" },
     ],
   },
 };
@@ -675,11 +675,14 @@ function renderCampoFormulario(campo, registro) {
   const minAttr = campo.min !== undefined ? ` min="${campo.min}"` : "";
   const maxAttr = campo.max !== undefined ? ` max="${campo.max}"` : "";
   const stepAttr = campo.step ? ` step="${campo.step}"` : "";
-  const maxDateAttr = campo.maxToday
-    ? ` max="${new Date().toISOString().slice(0, 10)}"`
-    : campo.maxDate
-      ? ` max="${campo.maxDate}"`
-      : "";
+  let maxDateAttr = campo.maxDate ? ` max="${campo.maxDate}"` : "";
+  if (campo.maxAgeYears) {
+    const limite = new Date();
+    limite.setFullYear(limite.getFullYear() - campo.maxAgeYears);
+    maxDateAttr = ` max="${limite.toISOString().slice(0, 10)}"`;
+  } else if (campo.maxToday) {
+    maxDateAttr = ` max="${new Date().toISOString().slice(0, 10)}"`;
+  }
   const minDateAttr = campo.minDate ? ` min="${campo.minDate}"` : "";
   const lenInicial = String(valorActual || "").length;
 
@@ -687,7 +690,7 @@ function renderCampoFormulario(campo, registro) {
     <div class="form-field${fullClass}" data-field-wrap="${campo.name}">
       <div class="field-meta">
         <label for="f_${campo.name}">${escaparHtml(campo.label)}</label>
-        ${campo.showCounter && campo.maxLength ? `<span id="cnt_${campo.name}" class="char-counter">${lenInicial} / ${campo.maxLength}</span>` : ""}
+        ${campo.maxLength ? `<span id="cnt_${campo.name}" class="char-counter">${lenInicial} / ${campo.maxLength}</span>` : ""}
       </div>
       <input
         id="f_${campo.name}"
@@ -775,7 +778,14 @@ function validarCampoIndividual(campo) {
       if (campo.minDate && valorTexto < campo.minDate) {
         return { value: null, error: `No puede ser anterior a ${campo.minDate}.` };
       }
-      if (campo.maxToday && valorTexto > hoyIso) {
+      if (campo.maxAgeYears) {
+        const limite = new Date();
+        limite.setFullYear(limite.getFullYear() - campo.maxAgeYears);
+        const limiteIso = limite.toISOString().slice(0, 10);
+        if (valorTexto > limiteIso) {
+          return { value: null, error: `Debe tener al menos ${campo.maxAgeYears} años.` };
+        }
+      } else if (campo.maxToday && valorTexto > hoyIso) {
         return { value: null, error: "La fecha no puede ser futura." };
       }
       if (campo.maxDate && valorTexto > campo.maxDate) {
