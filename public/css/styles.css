@@ -704,8 +704,13 @@ textarea:focus {
   padding-top: 14px;
   border-top: 1px solid var(--border);
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column-reverse;
   gap: 8px;
+}
+
+.modal-footer .btn {
+  width: 100%;
+  padding: 10px 16px;
 }
 
 .toast {
@@ -738,12 +743,35 @@ textarea:focus {
     grid-template-columns: 1fr;
   }
 
-  .filter-group {
+  .topbar-actions {
     width: 100%;
   }
 
-  .filter-group select {
+  .topbar-actions .btn {
     flex: 1;
+    text-align: center;
+  }
+
+  .filter-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .filter-group select {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .filter-group .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .data-table {
+    font-size: 0.98rem;
   }
 
   .data-table thead {
@@ -759,32 +787,47 @@ textarea:focus {
   }
 
   .data-table tr {
-    padding: 14px 16px;
+    padding: 16px;
     border-bottom: 1px solid var(--border);
   }
 
   .data-table td {
-    padding: 4px 0;
+    padding: 5px 0;
     border: none;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
     text-align: right;
+    font-size: 0.98rem;
   }
 
   .data-table td::before {
     content: attr(data-label);
-    font-size: 0.76rem;
+    font-size: 0.88rem;
     font-weight: 600;
     color: var(--text-muted);
     text-align: left;
   }
 
+  .cell-primary {
+    font-size: 1.04rem;
+  }
+
+  .cell-sub {
+    font-size: 0.9rem;
+  }
+
+  .badge-pill,
+  .badge-btn {
+    font-size: 0.85rem;
+    padding: 4px 11px;
+  }
+
   .data-table td.cell-stacked {
     display: block;
     text-align: left;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
 
   .data-table td.cell-stacked::before {
@@ -795,6 +838,11 @@ textarea:focus {
     width: 100%;
     justify-content: flex-end;
     margin-top: 8px;
+  }
+
+  .row-actions .btn-sm {
+    font-size: 0.86rem;
+    padding: 7px 12px;
   }
 
   .form-grid {
