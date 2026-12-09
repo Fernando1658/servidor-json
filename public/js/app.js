@@ -37,7 +37,7 @@ const MODULOS = {
       ]},
       { name: "telefono", label: "Teléfono", type: "tel", minLength: 7, maxLength: 10, pattern: /^[0-9]+$/, patternMsg: "solo debe contener números (7 a 10 dígitos)", placeholder: "Ej. 3001234567" },
       { name: "ciudad", label: "Ciudad", type: "text", minLength: 2, maxLength: 40, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Neiva" },
-      { name: "fechaNacimiento", label: "Fecha de nacimiento", type: "date", maxAgeYears: 12, minDate: "1930-01-01" },
+      { name: "fechaNacimiento", label: "Fecha de nacimiento", type: "date", minAgeYears: 14, maxAgeYears: 100 },
     ],
   },
 
@@ -66,6 +66,7 @@ const MODULOS = {
         { value: "true", label: "Activo" },
         { value: "false", label: "Inactivo" },
       ]},
+      { name: "fechaNacimiento", label: "Fecha de nacimiento", type: "date", full: true, minAgeYears: 18, maxAgeYears: 100 },
     ],
   },
 
@@ -97,6 +98,7 @@ const MODULOS = {
         { value: "true", label: "Activo" },
         { value: "false", label: "Inactivo" },
       ]},
+      { name: "fechaNacimiento", label: "Fecha de nacimiento", type: "date", full: true, minAgeYears: 18, maxAgeYears: 100 },
     ],
   },
 
@@ -676,14 +678,19 @@ function renderCampoFormulario(campo, registro) {
   const maxAttr = campo.max !== undefined ? ` max="${campo.max}"` : "";
   const stepAttr = campo.step ? ` step="${campo.step}"` : "";
   let maxDateAttr = campo.maxDate ? ` max="${campo.maxDate}"` : "";
-  if (campo.maxAgeYears) {
-    const limite = new Date();
-    limite.setFullYear(limite.getFullYear() - campo.maxAgeYears);
-    maxDateAttr = ` max="${limite.toISOString().slice(0, 10)}"`;
+  if (campo.minAgeYears) {
+    const limiteMinEdad = new Date();
+    limiteMinEdad.setFullYear(limiteMinEdad.getFullYear() - campo.minAgeYears);
+    maxDateAttr = ` max="${limiteMinEdad.toISOString().slice(0, 10)}"`;
   } else if (campo.maxToday) {
     maxDateAttr = ` max="${new Date().toISOString().slice(0, 10)}"`;
   }
-  const minDateAttr = campo.minDate ? ` min="${campo.minDate}"` : "";
+  let minDateAttr = campo.minDate ? ` min="${campo.minDate}"` : "";
+  if (campo.maxAgeYears) {
+    const limiteMaxEdad = new Date();
+    limiteMaxEdad.setFullYear(limiteMaxEdad.getFullYear() - campo.maxAgeYears);
+    minDateAttr = ` min="${limiteMaxEdad.toISOString().slice(0, 10)}"`;
+  }
   const lenInicial = String(valorActual || "").length;
 
   return `
@@ -775,19 +782,28 @@ function validarCampoIndividual(campo) {
 
   if (campo.type === "date") {
     if (valorTexto) {
-      if (campo.minDate && valorTexto < campo.minDate) {
+      if (campo.maxAgeYears) {
+        const limiteMax = new Date();
+        limiteMax.setFullYear(limiteMax.getFullYear() - campo.maxAgeYears);
+        const limiteMaxIso = limiteMax.toISOString().slice(0, 10);
+        if (valorTexto < limiteMaxIso) {
+          return { value: null, error: `La edad máxima permitida es de ${campo.maxAgeYears} años.` };
+        }
+      } else if (campo.minDate && valorTexto < campo.minDate) {
         return { value: null, error: `No puede ser anterior a ${campo.minDate}.` };
       }
-      if (campo.maxAgeYears) {
-        const limite = new Date();
-        limite.setFullYear(limite.getFullYear() - campo.maxAgeYears);
-        const limiteIso = limite.toISOString().slice(0, 10);
-        if (valorTexto > limiteIso) {
-          return { value: null, error: `Debe tener al menos ${campo.maxAgeYears} años.` };
+
+      if (campo.minAgeYears) {
+        const limiteMin = new Date();
+        limiteMin.setFullYear(limiteMin.getFullYear() - campo.minAgeYears);
+        const limiteMinIso = limiteMin.toISOString().slice(0, 10);
+        if (valorTexto > limiteMinIso) {
+          return { value: null, error: `Debe tener al menos ${campo.minAgeYears} años.` };
         }
       } else if (campo.maxToday && valorTexto > hoyIso) {
         return { value: null, error: "La fecha no puede ser futura." };
       }
+
       if (campo.maxDate && valorTexto > campo.maxDate) {
         return { value: null, error: `No puede superar ${campo.maxDate}.` };
       }
