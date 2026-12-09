@@ -127,7 +127,9 @@
           </div>
         </div>
 
-        <div id="tableWrapper" class="table-wrapper">
+        <div id="loadingState" class="loading-state hidden">Cargando información...</div>
+
+      <div id="tableWrapper" class="table-wrapper">
           <table class="data-table">
             <thead id="tableHead"></thead>
             <tbody id="tableBody"></tbody>
@@ -158,6 +160,22 @@
           <button id="btnGuardar" class="btn btn-primary" type="submit">Guardar</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-confirm">
+      <div class="modal-header">
+        <h2 id="confirmTitle">Confirmar eliminación</h2>
+        <button id="btnCerrarConfirm" class="icon-btn" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-form">
+        <p id="confirmMessage" class="confirm-text">¿Deseas eliminar este registro?</p>
+        <div class="modal-footer">
+          <button id="btnCancelarConfirm" class="btn btn-ghost" type="button">Cancelar</button>
+          <button id="btnAceptarConfirm" class="btn btn-danger" type="button">Sí, eliminar</button>
+        </div>
+      </div>
     </div>
   </div>
 

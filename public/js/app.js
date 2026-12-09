@@ -175,7 +175,7 @@ const MODULOS = {
       { name: "matriculaId", label: "Matrícula (Estudiante - Curso) *", type: "relation", modulo: "matriculas", required: true, full: true },
       { name: "nota", label: "Nota (0.0 a 5.0) *", type: "number", required: true, min: 0, max: 5, step: "0.1", placeholder: "Ej. 4.5" },
       { name: "fecha", label: "Fecha *", type: "date", required: true, minDate: "2000-01-01", maxDate: "2100-12-31" },
-      { name: "observacion", label: "Observación", type: "text", full: true, minLength: 3, maxLength: 300, placeholder: "Ej. Excelente desempeño" },
+      { name: "observacion", label: "Observación", type: "text", full: true, showCounter: true, minLength: 3, maxLength: 300, placeholder: "Ej. Excelente desempeño" },
     ],
   },
 };
@@ -213,6 +213,7 @@ const estadoFilter = document.getElementById("estadoFilter");
 const btnRefrescar = document.getElementById("btnRefrescar");
 const btnPrueba404 = document.getElementById("btnPrueba404");
 const tableWrapper = document.getElementById("tableWrapper");
+const loadingState = document.getElementById("loadingState");
 const tableHead = document.getElementById("tableHead");
 const tableBody = document.getElementById("tableBody");
 const emptyState = document.getElementById("emptyState");
@@ -225,6 +226,13 @@ const crudForm = document.getElementById("crudForm");
 const dynamicFields = document.getElementById("dynamicFields");
 const formError = document.getElementById("formError");
 const btnGuardar = document.getElementById("btnGuardar");
+
+const confirmModal = document.getElementById("confirmModal");
+const confirmMessage = document.getElementById("confirmMessage");
+const btnCerrarConfirm = document.getElementById("btnCerrarConfirm");
+const btnCancelarConfirm = document.getElementById("btnCancelarConfirm");
+const btnAceptarConfirm = document.getElementById("btnAceptarConfirm");
+
 const toast = document.getElementById("toast");
 
 function abrirMenu() {
@@ -303,6 +311,9 @@ function obtenerTextoEstado(moduloCfg, registro) {
 async function cargarInicio() {
   vistaActual = "inicio";
   marcarMenuActivo("inicio");
+  if (window.location.hash && window.location.hash !== "#inicio") {
+    history.replaceState(null, "", "#inicio");
+  }
 
   pageTitle.textContent = "Panel Principal";
   pageSubtitle.textContent = "Selecciona el formulario que deseas gestionar";
@@ -311,6 +322,7 @@ async function cargarInicio() {
 
   homeView.classList.remove("hidden");
   crudView.classList.add("hidden");
+  homeGrid.innerHTML = '<div class="loading-state">Cargando formularios...</div>';
 
   try {
     const claves = Object.keys(MODULOS);
@@ -361,6 +373,9 @@ async function cargarModulo(nombreModulo, abrirFormularioAlEntrar = false) {
   vistaActual = nombreModulo;
   const cfg = MODULOS[nombreModulo];
   marcarMenuActivo(nombreModulo);
+  if (window.location.hash !== `#${nombreModulo}`) {
+    history.replaceState(null, "", `#${nombreModulo}`);
+  }
 
   pageTitle.textContent = cfg.titulo;
   pageSubtitle.textContent = cfg.subtitulo;
@@ -370,6 +385,9 @@ async function cargarModulo(nombreModulo, abrirFormularioAlEntrar = false) {
 
   homeView.classList.add("hidden");
   crudView.classList.remove("hidden");
+  tableWrapper.classList.add("hidden");
+  emptyState.classList.add("hidden");
+  loadingState.classList.remove("hidden");
 
   searchInput.value = "";
   searchInput.placeholder = cfg.busqueda;
@@ -388,12 +406,15 @@ async function cargarModulo(nombreModulo, abrirFormularioAlEntrar = false) {
       })
     );
 
+    loadingState.classList.add("hidden");
     actualizarResumen(cfg);
     renderTabla(cfg);
     if (abrirFormularioAlEntrar) {
       abrirModal();
     }
   } catch (err) {
+    loadingState.classList.add("hidden");
+    emptyState.classList.remove("hidden");
     mostrarAviso(err.message || "No se pudieron cargar los datos del servidor.", true);
   }
 }
@@ -592,9 +613,13 @@ function renderCampoFormulario(campo, registro) {
   const maxLenAttr = campo.maxLength ? ` maxlength="${campo.maxLength}"` : "";
 
   if (campo.type === "textarea") {
+    const lenInicial = String(valorActual || "").length;
     return `
       <div class="form-field${fullClass}" data-field-wrap="${campo.name}">
-        <label for="f_${campo.name}">${escaparHtml(campo.label)}</label>
+        <div class="field-meta">
+          <label for="f_${campo.name}">${escaparHtml(campo.label)}</label>
+          ${campo.maxLength ? `<span id="cnt_${campo.name}" class="char-counter">${lenInicial} / ${campo.maxLength}</span>` : ""}
+        </div>
         <textarea id="f_${campo.name}" name="${campo.name}" placeholder="${escaparHtml(campo.placeholder || "")}"${minLenAttr}${maxLenAttr}${reqAttr}>${escaparHtml(valorActual)}</textarea>
         <span id="err_${campo.name}" class="field-error-msg hidden"></span>
       </div>
@@ -622,12 +647,18 @@ function renderCampoFormulario(campo, registro) {
 
   if (campo.type === "relation") {
     const listaRel = datosCache[campo.modulo] || [];
+    const cfgRel = MODULOS[campo.modulo];
     const opciones = listaRel.length
       ? listaRel
           .map((item) => {
             const seleccionado = registro && String(valorActual) === String(item.id);
-            const texto = obtenerTextoRelacion(campo.modulo, item.id);
-            return `<option value="${escaparHtml(item.id)}"${seleccionado ? " selected" : ""}>${escaparHtml(texto)}</option>`;
+            const activo = cfgRel ? esRegistroActivo(cfgRel, item) : true;
+            const sufijo = !activo
+              ? ` (${cfgRel && cfgRel.estadoConfig ? obtenerTextoEstado(cfgRel, item) : "Inactivo"})`
+              : "";
+            const disabledAttr = !registro && !activo ? " disabled" : "";
+            const texto = obtenerTextoRelacion(campo.modulo, item.id) + sufijo;
+            return `<option value="${escaparHtml(item.id)}"${seleccionado ? " selected" : ""}${disabledAttr}>${escaparHtml(texto)}</option>`;
           })
           .join("")
       : `<option value="">Sin registros disponibles en ${escaparHtml(campo.modulo)}</option>`;
@@ -650,10 +681,14 @@ function renderCampoFormulario(campo, registro) {
       ? ` max="${campo.maxDate}"`
       : "";
   const minDateAttr = campo.minDate ? ` min="${campo.minDate}"` : "";
+  const lenInicial = String(valorActual || "").length;
 
   return `
     <div class="form-field${fullClass}" data-field-wrap="${campo.name}">
-      <label for="f_${campo.name}">${escaparHtml(campo.label)}</label>
+      <div class="field-meta">
+        <label for="f_${campo.name}">${escaparHtml(campo.label)}</label>
+        ${campo.showCounter && campo.maxLength ? `<span id="cnt_${campo.name}" class="char-counter">${lenInicial} / ${campo.maxLength}</span>` : ""}
+      </div>
       <input
         id="f_${campo.name}"
         name="${campo.name}"
@@ -881,6 +916,24 @@ async function validarReglasDeNegocio(cfg, payload, editando) {
     }
   }
 
+  if (cfg.endpoint === "calificaciones") {
+    const matricula = (datosCache.matriculas || []).find(
+      (m) => String(m.id) === String(payload.matriculaId)
+    );
+    if (!editando && matricula && matricula.estado !== "Matriculado") {
+      return { field: "matriculaId", message: "No se puede registrar una calificación sobre una matrícula en estado Retirado." };
+    }
+    const califDuplicada = listaActual.some(
+      (c) =>
+        String(c.matriculaId) === String(payload.matriculaId) &&
+        String(c.fecha) === String(payload.fecha) &&
+        String(c.id) !== String(idEnEdicion)
+    );
+    if (califDuplicada) {
+      return { field: "fecha", message: "Ya existe una calificación registrada para esta matrícula en esa misma fecha." };
+    }
+  }
+
   return null;
 }
 
@@ -1004,6 +1057,39 @@ async function verificarDependenciasAntesDeEliminar(endpoint, id) {
   return null;
 }
 
+function pedirConfirmacion(mensaje) {
+  return new Promise((resolve) => {
+    confirmMessage.textContent = mensaje;
+    confirmModal.classList.remove("hidden");
+    btnCancelarConfirm.focus();
+
+    const finalizar = (aceptado) => {
+      confirmModal.classList.add("hidden");
+      btnAceptarConfirm.removeEventListener("click", onAceptar);
+      btnCancelarConfirm.removeEventListener("click", onCancelar);
+      btnCerrarConfirm.removeEventListener("click", onCancelar);
+      confirmModal.removeEventListener("click", onFondo);
+      document.removeEventListener("keydown", onEsc);
+      resolve(aceptado);
+    };
+
+    const onAceptar = () => finalizar(true);
+    const onCancelar = () => finalizar(false);
+    const onFondo = (e) => {
+      if (e.target === confirmModal) finalizar(false);
+    };
+    const onEsc = (e) => {
+      if (e.key === "Escape") finalizar(false);
+    };
+
+    btnAceptarConfirm.addEventListener("click", onAceptar);
+    btnCancelarConfirm.addEventListener("click", onCancelar);
+    btnCerrarConfirm.addEventListener("click", onCancelar);
+    confirmModal.addEventListener("click", onFondo);
+    document.addEventListener("keydown", onEsc);
+  });
+}
+
 async function eliminarRegistro(id) {
   const cfg = MODULOS[vistaActual];
   if (!cfg) return;
@@ -1019,7 +1105,8 @@ async function eliminarRegistro(id) {
     return;
   }
 
-  if (!window.confirm(`¿Deseas eliminar este ${cfg.singular} (#${id})?`)) {
+  const confirmado = await pedirConfirmacion(`¿Deseas eliminar este ${cfg.singular} (#${id})? Esta acción no se puede deshacer.`);
+  if (!confirmado) {
     return;
   }
 
@@ -1099,13 +1186,10 @@ btnVolverInicio.addEventListener("click", cargarInicio);
 btnNuevo.addEventListener("click", () => abrirModal());
 btnCerrarModal.addEventListener("click", cerrarModal);
 btnCancelar.addEventListener("click", cerrarModal);
-crudModal.addEventListener("click", (e) => {
-  if (e.target === crudModal) cerrarModal();
-});
 
 crudForm.addEventListener("submit", guardarRegistro);
 
-// Validación en vivo al salir del campo (focusout) o mientras el usuario corrige (input/change)
+// Validación en vivo al salir del campo (focusout), contador de caracteres y corrección al escribir
 dynamicFields.addEventListener("focusout", (e) => {
   const cfg = MODULOS[vistaActual];
   if (!cfg || !e.target.name) return;
@@ -1122,10 +1206,15 @@ dynamicFields.addEventListener("focusout", (e) => {
 const validarAlEscribir = (e) => {
   const cfg = MODULOS[vistaActual];
   if (!cfg || !e.target.name) return;
-  const wrap = dynamicFields.querySelector(`[data-field-wrap="${e.target.name}"]`);
-  if (!wrap || !wrap.classList.contains("has-error")) return;
+
+  const counterEl = document.getElementById(`cnt_${e.target.name}`);
   const campo = cfg.campos.find((c) => c.name === e.target.name);
-  if (!campo) return;
+  if (counterEl && campo && campo.maxLength) {
+    counterEl.textContent = `${e.target.value.length} / ${campo.maxLength}`;
+  }
+
+  const wrap = dynamicFields.querySelector(`[data-field-wrap="${e.target.name}"]`);
+  if (!wrap || !wrap.classList.contains("has-error") || !campo) return;
   const { error } = validarCampoIndividual(campo);
   if (error) {
     marcarErrorCampo(campo.name, error);
@@ -1158,5 +1247,15 @@ tableBody.addEventListener("click", (e) => {
   }
 });
 
-// Arranca mostrando el Index / Panel Principal con todos los formularios
-cargarInicio();
+// Arranca respetando la ruta en la URL (#aprendices, #cursos, etc.) o el Panel Principal
+function iniciarDesdeUrl() {
+  const hash = window.location.hash.replace("#", "").trim();
+  if (hash && MODULOS[hash]) {
+    cargarModulo(hash);
+  } else {
+    cargarInicio();
+  }
+}
+
+window.addEventListener("hashchange", iniciarDesdeUrl);
+iniciarDesdeUrl();
