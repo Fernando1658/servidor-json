@@ -50,17 +50,6 @@
       "ciudad": "Neiva",
       "fechaNacimiento": "2004-01-10",
       "id": "3"
-    },
-    {
-      "documento": "1034245062",
-      "nombres": "Jose Luis",
-      "apellidos": "Vargas Rojas",
-      "correo": "josevargas345@gmail.com",
-      "estado": "Inactivo",
-      "telefono": "30303000000",
-      "ciudad": "Neiva",
-      "fechaNacimiento": "2009-04-03",
-      "id": "Y1czGIGVrRo"
     }
   ],
   "instructores": [
