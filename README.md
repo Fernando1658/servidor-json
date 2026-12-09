@@ -1,4 +1,4 @@
-# Servidor JSON — Gestión Académica (`v1.2.2`)
+# Servidor JSON — Gestión Académica (`v1.2.3`)
 
 Aplicación web modular con **HTML, CSS y JavaScript** para el consumo de una API REST simulada con **`json-server`** usando el archivo `db.json` en el puerto `3000`.
 
