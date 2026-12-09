@@ -593,9 +593,10 @@ function renderCampoFormulario(campo, registro) {
 
   if (campo.type === "textarea") {
     return `
-      <div class="form-field${fullClass}">
+      <div class="form-field${fullClass}" data-field-wrap="${campo.name}">
         <label for="f_${campo.name}">${escaparHtml(campo.label)}</label>
         <textarea id="f_${campo.name}" name="${campo.name}" placeholder="${escaparHtml(campo.placeholder || "")}"${minLenAttr}${maxLenAttr}${reqAttr}>${escaparHtml(valorActual)}</textarea>
+        <span id="err_${campo.name}" class="field-error-msg hidden"></span>
       </div>
     `;
   }
@@ -611,9 +612,10 @@ function renderCampoFormulario(campo, registro) {
       .join("");
 
     return `
-      <div class="form-field${fullClass}">
+      <div class="form-field${fullClass}" data-field-wrap="${campo.name}">
         <label for="f_${campo.name}">${escaparHtml(campo.label)}</label>
         <select id="f_${campo.name}" name="${campo.name}"${reqAttr}>${opciones}</select>
+        <span id="err_${campo.name}" class="field-error-msg hidden"></span>
       </div>
     `;
   }
@@ -631,9 +633,10 @@ function renderCampoFormulario(campo, registro) {
       : `<option value="">Sin registros disponibles en ${escaparHtml(campo.modulo)}</option>`;
 
     return `
-      <div class="form-field${fullClass}">
+      <div class="form-field${fullClass}" data-field-wrap="${campo.name}">
         <label for="f_${campo.name}">${escaparHtml(campo.label)}</label>
         <select id="f_${campo.name}" name="${campo.name}"${reqAttr}>${opciones}</select>
+        <span id="err_${campo.name}" class="field-error-msg hidden"></span>
       </div>
     `;
   }
@@ -649,7 +652,7 @@ function renderCampoFormulario(campo, registro) {
   const minDateAttr = campo.minDate ? ` min="${campo.minDate}"` : "";
 
   return `
-    <div class="form-field${fullClass}">
+    <div class="form-field${fullClass}" data-field-wrap="${campo.name}">
       <label for="f_${campo.name}">${escaparHtml(campo.label)}</label>
       <input
         id="f_${campo.name}"
@@ -658,6 +661,7 @@ function renderCampoFormulario(campo, registro) {
         value="${escaparHtml(valorActual)}"
         placeholder="${escaparHtml(campo.placeholder || "")}"${minLenAttr}${maxLenAttr}${minAttr}${maxAttr}${stepAttr}${minDateAttr}${maxDateAttr}${reqAttr}
       >
+      <span id="err_${campo.name}" class="field-error-msg hidden"></span>
     </div>
   `;
 }
@@ -672,80 +676,130 @@ function mostrarErrorFormulario(mensaje) {
   formError.classList.remove("hidden");
 }
 
+function marcarErrorCampo(name, mensaje) {
+  const wrap = dynamicFields.querySelector(`[data-field-wrap="${name}"]`);
+  const errEl = document.getElementById(`err_${name}`);
+  if (wrap) wrap.classList.add("has-error");
+  if (errEl) {
+    errEl.textContent = mensaje;
+    errEl.classList.remove("hidden");
+  }
+}
+
+function limpiarErrorCampo(name) {
+  const wrap = dynamicFields.querySelector(`[data-field-wrap="${name}"]`);
+  const errEl = document.getElementById(`err_${name}`);
+  if (wrap) wrap.classList.remove("has-error");
+  if (errEl) {
+    errEl.textContent = "";
+    errEl.classList.add("hidden");
+  }
+}
+
+function validarCampoIndividual(campo) {
+  const el = document.getElementById(`f_${campo.name}`);
+  const nombreLimpio = campo.label.replace(" *", "");
+  const valorTexto = el.value.replace(/\s+/g, " ").trim();
+  const hoyIso = new Date().toISOString().slice(0, 10);
+
+  if (campo.required && !valorTexto) {
+    return { value: null, error: `El campo "${nombreLimpio}" es obligatorio.` };
+  }
+
+  if (campo.type === "booleanSelect") {
+    return { value: valorTexto === "true", error: null };
+  }
+
+  if (campo.type === "number") {
+    if (!valorTexto) return { value: "", error: null };
+    const num = Number(valorTexto);
+    if (Number.isNaN(num)) {
+      return { value: null, error: "Debe ser numérico." };
+    }
+    if (campo.integer && !Number.isInteger(num)) {
+      return { value: null, error: "Debe ser un número entero." };
+    }
+    if (campo.min !== undefined && num < campo.min) {
+      return { value: null, error: `Mínimo permitido: ${campo.min}.` };
+    }
+    if (campo.max !== undefined && num > campo.max) {
+      return { value: null, error: `Máximo permitido: ${campo.max}.` };
+    }
+    return { value: num, error: null };
+  }
+
+  if (campo.type === "relation") {
+    if (!valorTexto) {
+      return { value: null, error: "No hay opciones válidas disponibles." };
+    }
+    return { value: /^\d+$/.test(valorTexto) ? Number(valorTexto) : valorTexto, error: null };
+  }
+
+  if (campo.type === "date") {
+    if (valorTexto) {
+      if (campo.minDate && valorTexto < campo.minDate) {
+        return { value: null, error: `No puede ser anterior a ${campo.minDate}.` };
+      }
+      if (campo.maxToday && valorTexto > hoyIso) {
+        return { value: null, error: "La fecha no puede ser futura." };
+      }
+      if (campo.maxDate && valorTexto > campo.maxDate) {
+        return { value: null, error: `No puede superar ${campo.maxDate}.` };
+      }
+    }
+    return { value: valorTexto, error: null };
+  }
+
+  if (valorTexto) {
+    if (campo.minLength && valorTexto.length < campo.minLength) {
+      return { value: null, error: `Mínimo ${campo.minLength} caracteres.` };
+    }
+    if (campo.maxLength && valorTexto.length > campo.maxLength) {
+      return { value: null, error: `Máximo ${campo.maxLength} caracteres.` };
+    }
+    if (campo.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valorTexto)) {
+      return { value: null, error: "Ingresa un correo válido (ejemplo@dominio.com)." };
+    }
+    if (campo.pattern && !campo.pattern.test(valorTexto)) {
+      return { value: null, error: `Formato inválido (${campo.patternMsg || "revisa el valor"}).` };
+    }
+    if (campo.name === "telefono" && valorTexto.replace(/\D/g, "").length < 7) {
+      return { value: null, error: "Debe tener al menos 7 dígitos." };
+    }
+  }
+
+  return { value: valorTexto, error: null };
+}
+
 function construirPayload(cfg) {
   const payload = {};
-  const hoyIso = new Date().toISOString().slice(0, 10);
+  const errores = [];
+  let requeridosEditables = 0;
+  let requeridosVacios = 0;
 
   for (const campo of cfg.campos) {
     const el = document.getElementById(`f_${campo.name}`);
-    const nombreLimpio = campo.label.replace(" *", "");
-    const valorTexto = el.value.replace(/\s+/g, " ").trim();
-
-    if (campo.required && !valorTexto) {
-      throw new Error(`El campo "${nombreLimpio}" es obligatorio.`);
+    const esEditable = campo.type !== "select" && campo.type !== "booleanSelect" && campo.type !== "relation";
+    if (campo.required && esEditable) {
+      requeridosEditables++;
+      if (!el.value.trim()) requeridosVacios++;
     }
 
-    if (campo.type === "booleanSelect") {
-      payload[campo.name] = valorTexto === "true";
-    } else if (campo.type === "number") {
-      if (!valorTexto) {
-        payload[campo.name] = "";
-        continue;
-      }
-      const num = Number(valorTexto);
-      if (Number.isNaN(num)) {
-        throw new Error(`El campo "${nombreLimpio}" debe ser numérico.`);
-      }
-      if (campo.integer && !Number.isInteger(num)) {
-        throw new Error(`El campo "${nombreLimpio}" debe ser un número entero.`);
-      }
-      if (campo.min !== undefined && num < campo.min) {
-        throw new Error(`El campo "${nombreLimpio}" debe ser mínimo ${campo.min}.`);
-      }
-      if (campo.max !== undefined && num > campo.max) {
-        throw new Error(`El campo "${nombreLimpio}" debe ser máximo ${campo.max}.`);
-      }
-      payload[campo.name] = num;
-    } else if (campo.type === "relation") {
-      if (!valorTexto) {
-        throw new Error(`No hay opciones válidas disponibles para "${nombreLimpio}".`);
-      }
-      payload[campo.name] = /^\d+$/.test(valorTexto) ? Number(valorTexto) : valorTexto;
-    } else if (campo.type === "date") {
-      if (valorTexto) {
-        if (campo.minDate && valorTexto < campo.minDate) {
-          throw new Error(`La fecha en "${nombreLimpio}" no puede ser anterior a ${campo.minDate}.`);
-        }
-        if (campo.maxToday && valorTexto > hoyIso) {
-          throw new Error(`La fecha en "${nombreLimpio}" no puede ser futura.`);
-        }
-        if (campo.maxDate && valorTexto > campo.maxDate) {
-          throw new Error(`La fecha en "${nombreLimpio}" no puede superar ${campo.maxDate}.`);
-        }
-      }
-      payload[campo.name] = valorTexto;
+    const { value, error } = validarCampoIndividual(campo);
+    if (error) {
+      marcarErrorCampo(campo.name, error);
+      errores.push(campo.name);
     } else {
-      if (valorTexto) {
-        if (campo.minLength && valorTexto.length < campo.minLength) {
-          throw new Error(`El campo "${nombreLimpio}" debe tener al menos ${campo.minLength} caracteres.`);
-        }
-        if (campo.maxLength && valorTexto.length > campo.maxLength) {
-          throw new Error(`El campo "${nombreLimpio}" no puede superar ${campo.maxLength} caracteres.`);
-        }
-        if (campo.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valorTexto)) {
-          throw new Error("Ingresa un correo electrónico válido (ejemplo@dominio.com).");
-        }
-        if (campo.pattern && !campo.pattern.test(valorTexto)) {
-          throw new Error(`El campo "${nombreLimpio}" ${campo.patternMsg || "tiene un formato inválido"}.`);
-        }
-        if (campo.name === "telefono" && valorTexto.replace(/\D/g, "").length < 7) {
-          throw new Error("El teléfono debe tener al menos 7 dígitos.");
-        }
-      }
-      payload[campo.name] = valorTexto;
+      limpiarErrorCampo(campo.name);
+      payload[campo.name] = value;
     }
   }
-  return payload;
+
+  return {
+    payload,
+    errores,
+    todosVacios: requeridosEditables > 0 && requeridosVacios === requeridosEditables,
+  };
 }
 
 async function validarReglasDeNegocio(cfg, payload, editando) {
@@ -758,7 +812,7 @@ async function validarReglasDeNegocio(cfg, payload, editando) {
         String(item.id) !== String(idEnEdicion)
     );
     if (docRepetido) {
-      return `Ya existe un registro con el documento ${payload.documento}.`;
+      return { field: "documento", message: `Ya existe un registro con el documento ${payload.documento}.` };
     }
   }
 
@@ -769,7 +823,7 @@ async function validarReglasDeNegocio(cfg, payload, editando) {
         String(item.id) !== String(idEnEdicion)
     );
     if (correoRepetido) {
-      return `Ya existe un registro con el correo ${payload.correo}.`;
+      return { field: "correo", message: `Ya existe un registro con el correo ${payload.correo}.` };
     }
   }
 
@@ -780,7 +834,7 @@ async function validarReglasDeNegocio(cfg, payload, editando) {
         String(item.id) !== String(idEnEdicion)
     );
     if (codigoRepetido) {
-      return `Ya existe un programa con el código ${payload.codigo}.`;
+      return { field: "codigo", message: `Ya existe un programa con el código ${payload.codigo}.` };
     }
   }
 
@@ -791,13 +845,13 @@ async function validarReglasDeNegocio(cfg, payload, editando) {
         String(item.id) !== String(idEnEdicion)
     );
     if (nombreCursoRepetido) {
-      return `Ya existe un curso llamado "${payload.nombre}".`;
+      return { field: "nombre", message: `Ya existe un curso llamado "${payload.nombre}".` };
     }
     const instructor = (datosCache.instructores || []).find(
       (i) => String(i.id) === String(payload.instructorId)
     );
     if (!editando && instructor && instructor.estado !== true) {
-      return "No se puede asignar un curso a un profesor que está Inactivo.";
+      return { field: "instructorId", message: "No se puede asignar un curso a un profesor que está Inactivo." };
     }
   }
 
@@ -809,10 +863,10 @@ async function validarReglasDeNegocio(cfg, payload, editando) {
       (c) => String(c.id) === String(payload.cursoId)
     );
     if (!editando && estudiante && estudiante.estado !== "Activo") {
-      return "No se puede matricular a un estudiante que está Inactivo.";
+      return { field: "aprendizId", message: "No se puede matricular a un estudiante que está Inactivo." };
     }
     if (!editando && curso && curso.estado !== "Disponible") {
-      return "No se puede matricular en un curso que figura como No disponible.";
+      return { field: "cursoId", message: "No se puede matricular en un curso que figura como No disponible." };
     }
     const matriculaDuplicada = listaActual.some(
       (m) =>
@@ -823,7 +877,7 @@ async function validarReglasDeNegocio(cfg, payload, editando) {
         String(m.id) !== String(idEnEdicion)
     );
     if (matriculaDuplicada) {
-      return "Este estudiante ya tiene una matrícula activa en el curso seleccionado.";
+      return { field: "cursoId", message: "Este estudiante ya tiene una matrícula activa en el curso seleccionado." };
     }
   }
 
@@ -836,18 +890,27 @@ async function guardarRegistro(event) {
   const cfg = MODULOS[vistaActual];
   if (!cfg) return;
 
-  let payload;
-  try {
-    payload = construirPayload(cfg);
-  } catch (err) {
-    mostrarErrorFormulario(err.message);
+  const { payload, errores, todosVacios } = construirPayload(cfg);
+  if (errores.length > 0) {
+    mostrarErrorFormulario(
+      todosVacios
+        ? "No has rellenado ningún campo obligatorio. Completa los campos marcados en rojo."
+        : `Revisa los ${errores.length} campo(s) marcados en rojo antes de continuar.`
+    );
+    const primerInvalido = document.getElementById(`f_${errores[0]}`);
+    if (primerInvalido) primerInvalido.focus();
     return;
   }
 
   const editando = idEnEdicion !== null;
   const errorNegocio = await validarReglasDeNegocio(cfg, payload, editando);
   if (errorNegocio) {
-    mostrarErrorFormulario(errorNegocio);
+    if (errorNegocio.field) {
+      marcarErrorCampo(errorNegocio.field, errorNegocio.message);
+      const campoEl = document.getElementById(`f_${errorNegocio.field}`);
+      if (campoEl) campoEl.focus();
+    }
+    mostrarErrorFormulario(errorNegocio.message);
     return;
   }
 
@@ -1041,6 +1104,37 @@ crudModal.addEventListener("click", (e) => {
 });
 
 crudForm.addEventListener("submit", guardarRegistro);
+
+// Validación en vivo al salir del campo (focusout) o mientras el usuario corrige (input/change)
+dynamicFields.addEventListener("focusout", (e) => {
+  const cfg = MODULOS[vistaActual];
+  if (!cfg || !e.target.name) return;
+  const campo = cfg.campos.find((c) => c.name === e.target.name);
+  if (!campo) return;
+  const { error } = validarCampoIndividual(campo);
+  if (error) {
+    marcarErrorCampo(campo.name, error);
+  } else {
+    limpiarErrorCampo(campo.name);
+  }
+});
+
+const validarAlEscribir = (e) => {
+  const cfg = MODULOS[vistaActual];
+  if (!cfg || !e.target.name) return;
+  const wrap = dynamicFields.querySelector(`[data-field-wrap="${e.target.name}"]`);
+  if (!wrap || !wrap.classList.contains("has-error")) return;
+  const campo = cfg.campos.find((c) => c.name === e.target.name);
+  if (!campo) return;
+  const { error } = validarCampoIndividual(campo);
+  if (error) {
+    marcarErrorCampo(campo.name, error);
+  } else {
+    limpiarErrorCampo(campo.name);
+  }
+};
+dynamicFields.addEventListener("input", validarAlEscribir);
+dynamicFields.addEventListener("change", validarAlEscribir);
 searchInput.addEventListener("input", () => renderTabla());
 estadoFilter.addEventListener("change", () => renderTabla());
 btnRefrescar.addEventListener("click", () => cargarModulo(vistaActual));
