@@ -27,7 +27,7 @@ const MODULOS = {
       { key: "estado", label: "Estado", tipo: "estado" },
     ],
     campos: [
-      { name: "documento", label: "Documento *", type: "text", required: true, full: true, minLength: 6, maxLength: 10, pattern: /^[0-9]+$/, patternMsg: "solo debe contener números (6 a 10 dígitos)", placeholder: "Ej. 1004567890" },
+      { name: "documento", label: "Documento *", type: "text", required: true, full: true, minLength: 6, maxLength: 11, pattern: /^[0-9]+$/, patternMsg: "solo debe contener números (6 a 11 dígitos)", placeholder: "Ej. 1004567890" },
       { name: "nombres", label: "Nombres *", type: "text", required: true, minLength: 2, maxLength: 40, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Laura Sofía" },
       { name: "apellidos", label: "Apellidos *", type: "text", required: true, minLength: 2, maxLength: 40, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Vargas Rojas" },
       { name: "correo", label: "Correo electrónico *", type: "email", required: true, full: true, minLength: 6, maxLength: 80, placeholder: "correo@ejemplo.com" },
@@ -57,7 +57,7 @@ const MODULOS = {
       { key: "estado", label: "Estado", tipo: "estado" },
     ],
     campos: [
-      { name: "documento", label: "Documento *", type: "text", required: true, full: true, minLength: 6, maxLength: 10, pattern: /^[0-9]+$/, patternMsg: "solo debe contener números (6 a 10 dígitos)", placeholder: "Ej. 12345678" },
+      { name: "documento", label: "Documento *", type: "text", required: true, full: true, minLength: 6, maxLength: 11, pattern: /^[0-9]+$/, patternMsg: "solo debe contener números (6 a 11 dígitos)", placeholder: "Ej. 12345678" },
       { name: "nombres", label: "Nombres *", type: "text", required: true, minLength: 2, maxLength: 40, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Carlos" },
       { name: "apellidos", label: "Apellidos *", type: "text", required: true, minLength: 2, maxLength: 40, pattern: /^[a-zA-ZÁÉÍÓÚáéíóúÑñÜü\s'-]+$/, patternMsg: "solo debe contener letras", placeholder: "Ej. Ramírez" },
       { name: "correo", label: "Correo electrónico *", type: "email", required: true, full: true, minLength: 6, maxLength: 80, placeholder: "profesor@ejemplo.com" },
