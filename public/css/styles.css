@@ -672,6 +672,23 @@ textarea:focus {
   color: var(--text-secondary);
 }
 
+.form-field.has-error label {
+  color: var(--danger);
+}
+
+.form-field.has-error input,
+.form-field.has-error select,
+.form-field.has-error textarea {
+  border-color: var(--danger);
+  background-color: #fffafa;
+}
+
+.field-error-msg {
+  font-size: 0.76rem;
+  color: var(--danger);
+  font-weight: 500;
+}
+
 .form-error {
   margin: 14px 0 0;
   padding: 9px 12px;
